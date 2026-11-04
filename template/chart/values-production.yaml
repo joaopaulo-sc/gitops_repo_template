@@ -1,0 +1,28 @@
+# Overrides de produção — sobrescreve values.yaml
+replicaCount: {{ replicas_production }}
+
+image:
+  pullPolicy: Always
+
+{% if autoscaling_enabled %}
+autoscaling:
+  enabled: true
+  minReplicas: {{ replicas_production }}
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 75
+{% endif %}
+
+resources:
+  requests:
+    cpu: "250m"
+    memory: "256Mi"
+  limits:
+    cpu: "1000m"
+    memory: "1Gi"
+
+httpRoute:
+  hostname: {{ hostname_production }}
+
+env:
+  APP_ENV: "production"
+  LOG_LEVEL: "warn"

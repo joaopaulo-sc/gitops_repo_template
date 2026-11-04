@@ -1,0 +1,17 @@
+# Override de infraestrutura — cluster de produção
+# Use para configurações que variam por cluster, não por aplicação.
+# Este arquivo é lido por último, sobrescrevendo values.yaml e values-production.yaml.
+nodeSelector:
+  kubernetes.io/os: linux
+  node-role: app
+
+affinity:
+  nodeAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        preference:
+          matchExpressions:
+            - key: environment
+              operator: In
+              values:
+                - production

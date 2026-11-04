@@ -1,0 +1,21 @@
+# Secrets — nunca versionar credenciais reais
+*.key
+*.pem
+*-secret.yaml.dec
+argocd/repositories/repo-secret.yaml
+
+# Helm
+charts/*/charts/
+charts/*/*.tgz
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Copier
+.copier-answers.yml

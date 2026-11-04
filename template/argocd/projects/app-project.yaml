@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: {{ app_name }}
+  namespace: {{ argocd_namespace }}
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  description: "Projeto GitOps para {{ app_name }}"
+  sourceRepos:
+    - "{{ repo_url }}"
+  destinations:
+    - namespace: "{{ app_name }}-*"
+      server: "https://kubernetes.default.svc"
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: "apps"
+      kind: Deployment
+    - group: ""
+      kind: Service
+    - group: "gateway.networking.k8s.io"
+      kind: "*"
+  orphanedResources:
+    warn: true

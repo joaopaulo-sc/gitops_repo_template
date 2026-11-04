@@ -1,0 +1,47 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: {{ app_name }}
+  namespace: {{ argocd_namespace }}
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - list:
+        elements:
+          - env: production
+            namespace: {{ app_name }}-production
+            targetRevision: {{ target_revision_production }}
+            valueFile: values-production.yaml
+          - env: staging
+            namespace: {{ app_name }}-staging
+            targetRevision: {{ target_revision_staging }}
+            valueFile: values-staging.yaml
+  template:
+    metadata:
+      name: "{{ app_name }}-{{"{{.env}}"}}"
+      labels:
+        app.kubernetes.io/name: {{ app_name }}
+        environment: "{{"{{.env}}"}}"
+    spec:
+      project: {{ app_name }}
+      source:
+        repoURL: "{{ repo_url }}"
+        targetRevision: "{{"{{.targetRevision}}"}}"
+        path: "chart"
+        helm:
+          valueFiles:
+            - values.yaml
+            - "{{"{{.valueFile}}"}}"
+            - "../clusters/{{"{{.env}}"}}/values-override.yaml"
+      destination:
+        server: "https://kubernetes.default.svc"
+        namespace: "{{"{{.namespace}}"}}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+      revisionHistoryLimit: 3

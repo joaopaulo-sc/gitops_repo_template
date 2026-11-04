@@ -1,0 +1,10 @@
+apiVersion: v2
+name: {{ app_name }}
+description: Helm chart para {{ app_name }}
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - {{ app_name }}
+maintainers:
+  - name: {{ maintainer }}

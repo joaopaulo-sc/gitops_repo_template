@@ -1,0 +1,3 @@
+# Override de infraestrutura — cluster de staging
+nodeSelector:
+  kubernetes.io/os: linux

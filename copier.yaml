@@ -1,0 +1,97 @@
+################################################################################
+# Copier Template — GitOps ArgoCD + Helm
+# Uso: copier copy gh:sua-org/gitops-template ./
+################################################################################
+
+_subdirectory: template
+
+questions:
+
+  app_name:
+    type: str
+    help: "Nome da aplicação (ex: payments-api)"
+    validator: >-
+      {% if not (app_name | regex_search('^[a-z][a-z0-9-]{1,62}$')) %}
+      Nome inválido. Use letras minúsculas, números e hífens (2–63 chars).
+      {% endif %}
+
+  repo_url:
+    type: str
+    help: "URL do repositório Git (ex: https://github.com/org/repo)"
+    validator: >-
+      {% if not (repo_url | regex_search('^https?://')) %}
+      URL deve começar com http:// ou https://
+      {% endif %}
+
+  registry_url:
+    type: str
+    help: "URL do registry de imagens (ex: registry.example.com/org)"
+    default: "registry.example.com/{{ app_name }}"
+
+  target_revision_production:
+    type: str
+    help: "Branch/tag para produção"
+    default: "main"
+
+  target_revision_staging:
+    type: str
+    help: "Branch/tag para staging"
+    default: "develop"
+
+  hostname_production:
+    type: str
+    help: "Hostname de produção (ex: payments.example.com)"
+    default: "{{ app_name }}.example.com"
+
+  hostname_staging:
+    type: str
+    help: "Hostname de staging"
+    default: "{{ app_name }}-staging.example.com"
+
+  gateway_name:
+    type: str
+    help: "Nome do Gateway (Gateway API)"
+    default: "main-gateway"
+
+  gateway_namespace:
+    type: str
+    help: "Namespace do Gateway"
+    default: "gateway-system"
+
+  argocd_namespace:
+    type: str
+    help: "Namespace do ArgoCD"
+    default: "argocd"
+
+  replicas_production:
+    type: int
+    help: "Réplicas em produção"
+    default: 3
+
+  replicas_staging:
+    type: int
+    help: "Réplicas em staging"
+    default: 1
+
+  autoscaling_enabled:
+    type: bool
+    help: "Habilitar HPA em produção?"
+    default: true
+
+  maintainer:
+    type: str
+    help: "Nome do time/mantenedor"
+    default: "Platform Team"
+
+_jinja_extensions:
+  - jinja2_time.TimeExtension
+
+_tasks:
+  - "echo ''"
+  - "echo '✅ Template gerado com sucesso!'"
+  - "echo ''"
+  - "echo 'Próximos passos:'"
+  - "echo '  1. Preencha o repo-secret com suas credenciais (use Sealed Secrets ou ESO)'"
+  - "echo '  2. Revise os hostnames em chart/values-*.yaml'"
+  - "echo '  3. kubectl apply -k argocd/'"
+  - "echo ''"

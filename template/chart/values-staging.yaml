@@ -1,0 +1,12 @@
+# Overrides de staging — sobrescreve values.yaml
+replicaCount: {{ replicas_staging }}
+
+image:
+  pullPolicy: Always
+
+httpRoute:
+  hostname: {{ hostname_staging }}
+
+env:
+  APP_ENV: "staging"
+  LOG_LEVEL: "debug"
